@@ -1,0 +1,40 @@
+# 수업 제공 GCN 노트북에 넣은 설정. 노트북 자체는 수업 자료라 이 저장소에 없다.
+
+target: sales_monthly_ave          # 월평균 매출. 특성에 넣지 않는다.
+edge_file: south_adj_info_1126.csv # 송파구 남부 점포 간 엣지
+
+features:                          # 25개
+  - n_cluster_shop
+  - fc_yn                          # 프랜차이즈 여부 (로그 변환 제외)
+  - closeYN                        # 폐업 여부 (로그 변환 제외)
+  - busi_month_this_year
+  - business_day
+  - nearest_POI_dist_km
+  - num_POI_1km
+  - POI_I56_store_cnt_1km_mean
+  - POI_G47_store_cnt_1km_mean
+  - POI_I56_sales_ave_1km_mean
+  - POI_G47_sales_ave_1km_mean
+  - tot_pop_all_cnt_900m
+  - reside_prpos_ar_900m
+  - closed_stor_cnt_300m
+  - olnlp_val_300m
+  - era_bild_yy35_above_co_300m
+  - era_bild_yy9_below_co_300m
+  - weekday_500m_total_alight
+  - weekday_500m_travel_time_q25_min
+  - P_cnt_300m
+  - Q_cnt_300m
+  - O_cnt_600m
+  - NEAR_DIST2                     # 추가 변수: 주거 경계로부터 거리 (ArcGIS 수문분석)
+  - BDI_Simpson                    # 추가 변수: 반경 내 업종 Simpson 다양성 지수
+  - past_monthly_sales
+
+skip_log: [closeYN, fc_yn]
+
+experiments:
+  - {id: 1, graph: GraphA, loss: mae, preprocess: log}
+  - {id: 2, graph: GraphA, loss: mse, preprocess: log}
+  - {id: 3, graph: GraphB, loss: mae, preprocess: log}
+  - {id: 4, graph: GraphB, loss: mse, preprocess: log}
+  - {id: 5, graph: GraphB, loss: mae, preprocess: log+zscore}
